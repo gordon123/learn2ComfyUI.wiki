@@ -51,54 +51,61 @@ runpod/pytorch:2.2.1-py3.10-cuda12.1.1-devel-ubuntu22.04  <br>
 
 **Registry Credentials:** ปล่อยว่างไว้ (เลือก No Credentials) เพราะเราใช้ Image สาธารณะของ RunPod  <br>
 
-**Container Start Command:** ตัวอย่าง Script บอก ChatGPT, Gemini, Git copilot ว่าเราต้องการสร้าง สำหรับ เวอชั่นอะไร ได้ตัวอย่างประมาณนี้ <br>
+**Container Start Command:** ตัวอย่าง Script บอก ChatGPT, Gemini, Git copilot ว่าเราต้องการสร้าง สำหรับ เวอชั่นอะไร ได้ตัวอย่างประมาณนี้
+จะติดตั้ง Jupyter ใน Globql env, Comfyui ใน virtual venv <br>
 
   ```
 bash -c '
-# ตั้งค่าให้สคริปต์หยุดทำงานหากมีคำสั่งใดล้มเหลว
+# Set the script to exit immediately if any command fails
 set -e
 
-# เข้าไปที่ /workspace ซึ่งเป็นพื้นที่จัดเก็บข้อมูลถาวร
+# Navigate to the persistent workspace directory
 cd /workspace
 
-# --- ติดตั้ง ComfyUI ---
-# ตรวจสอบว่าโฟลเดอร์ ComfyUI ยังไม่มีอยู่ ถ้าไม่มีให้ทำการ clone
+# --- 1. Install Global Jupyter ---
+echo "Installing JupyterLab globally..."
+pip install jupyterlab
+
+# --- 2. Create venv for ComfyUI ---
+echo "Creating Python venv for ComfyUI..."
+if [ ! -d "comfyui-venv" ]; then
+  python -m venv comfyui-venv
+fi
+
+# --- 3. Install ComfyUI and Dependencies INSIDE the venv ---
+echo "Cloning/updating ComfyUI..."
 if [ ! -d "ComfyUI" ]; then
-  echo "Cloning ComfyUI repository..."
   git clone https://github.com/comfyanonymous/ComfyUI.git
 fi
 cd ComfyUI
-echo "Updating ComfyUI..."
 git pull
 
-# --- ติดตั้ง ComfyUI-Manager ---
-# ตรวจสอบว่าโฟลเดอร์ Manager ยังไม่มีอยู่ ถ้าไม่มีให้ทำการ clone
+# Install ComfyUI requirements and ipykernel into the venv
+echo "Installing ComfyUI requirements and ipykernel into the venv..."
+/workspace/comfyui-venv/bin/pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+/workspace/comfyui-venv/bin/pip install ipykernel
+
+# --- Install ComfyUI-Manager ---
+echo "Cloning/updating ComfyUI-Manager..."
 if [ ! -d "custom_nodes/ComfyUI-Manager" ]; then
-  echo "Cloning ComfyUI-Manager..."
   git clone https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager
 else
-  echo "Updating ComfyUI-Manager..."
   (cd custom_nodes/ComfyUI-Manager && git pull)
 fi
 
-# กลับมาที่ /workspace
+# --- 4. Register the venv Kernel with Global Jupyter ---
+echo "Registering the ComfyUI venv kernel with global JupyterLab..."
+/workspace/comfyui-venv/bin/python -m ipykernel install --user --name="comfyui-venv" --display-name="Python 3 (ComfyUI)"
+
+# --- 5. Start Services ---
+echo "Launching ComfyUI from venv in the background..."
+# Use the venvs python to run ComfyUI in the background
+/workspace/comfyui-venv/bin/python main.py --listen --port 8188 &
+
+echo "Launching GLOBAL JupyterLab in the foreground..."
+# Go back to the workspace and launch the global JupyterLab
 cd /workspace
-
-# --- ติดตั้ง Dependencies ---
-echo "Installing/updating Python dependencies for ComfyUI..."
-pip install -r /workspace/ComfyUI/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
-
-echo "Installing JupyterLab..."
-pip install jupyterlab
-
-# --- เริ่มการทำงาน ---
-echo "Launching ComfyUI in the background on port 8188..."
-# สั่งให้ ComfyUI ทำงานในพื้นหลังโดยใช้ &
-(cd /workspace/ComfyUI && python main.py --listen --port 8188) &
-
-echo "Launching JupyterLab in the foreground on port 8888..."
-# สั่งให้ JupyterLab ทำงานในเบื้องหน้า (คำสั่งสุดท้าย) เพื่อให้ container ทำงานต่อไป
-jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token="" --NotebookApp.password=""
+jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token="" --ServerApp.password="" --ServerApp.allow_origins="*" --ServerApp.allow_credentials=True --NotebookApp.allow_origins="*"
 '
   ```
 **Container Disk:** นี่คือพื้นที่ชั่วคราวสำหรับระบบและไลบรารี แนะนำ 50 GB หรือมากกว่า  <br>
