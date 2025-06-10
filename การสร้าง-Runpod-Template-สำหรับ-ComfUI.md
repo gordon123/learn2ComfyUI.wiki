@@ -62,28 +62,30 @@ set -e
 # Navigate to the persistent workspace directory
 cd /workspace
 
-# --- 1. Install Global Jupyter ---
-echo "Installing JupyterLab globally..."
-pip install jupyterlab
-
-# --- 2. Create venv for ComfyUI ---
-echo "Creating Python venv for ComfyUI..."
+# --- 1. Create Virtual Environment ---
+echo "Creating Python virtual environment at /workspace/comfyui-venv..."
 if [ ! -d "comfyui-venv" ]; then
   python -m venv comfyui-venv
 fi
 
-# --- 3. Install ComfyUI and Dependencies INSIDE the venv ---
+# Activate the venv for all subsequent commands in this block
+source /workspace/comfyui-venv/bin/activate
+
+# --- 2. Install everything INSIDE the venv ---
 echo "Cloning/updating ComfyUI..."
 if [ ! -d "ComfyUI" ]; then
   git clone https://github.com/comfyanonymous/ComfyUI.git
 fi
-cd ComfyUI
+cd /workspace/ComfyUI
 git pull
 
-# Install ComfyUI requirements and ipykernel into the venv
-echo "Installing ComfyUI requirements and ipykernel into the venv..."
-/workspace/comfyui-venv/bin/pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
-/workspace/comfyui-venv/bin/pip install ipykernel
+# Install dependencies using the venvs pip
+echo "Installing ComfyUI requirements into the venv..."
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+
+# Install JupyterLab and kernel into the venv
+echo "Installing JupyterLab and Python Kernel into the venv..."
+pip install jupyterlab ipykernel
 
 # --- Install ComfyUI-Manager ---
 echo "Cloning/updating ComfyUI-Manager..."
@@ -93,19 +95,19 @@ else
   (cd custom_nodes/ComfyUI-Manager && git pull)
 fi
 
-# --- 4. Register the venv Kernel with Global Jupyter ---
-echo "Registering the ComfyUI venv kernel with global JupyterLab..."
-/workspace/comfyui-venv/bin/python -m ipykernel install --user --name="comfyui-venv" --display-name="Python 3 (ComfyUI)"
-
-# --- 5. Start Services ---
+# --- 3. Start services FROM the venv ---
 echo "Launching ComfyUI from venv in the background..."
-# Use the venvs python to run ComfyUI in the background
-/workspace/comfyui-venv/bin/python main.py --listen --port 8188 &
+python main.py --listen --port 8188 &
 
-echo "Launching GLOBAL JupyterLab in the foreground..."
-# Go back to the workspace and launch the global JupyterLab
+echo "Launching JupyterLab from venv in the foreground with corrected flags..."
 cd /workspace
-jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token="" --ServerApp.password="" --ServerApp.allow_origins="*" --ServerApp.allow_credentials=True --NotebookApp.allow_origins="*"
+# Use the venvs jupyter to run JupyterLab with the CORRECTED flags
+jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root \
+  --ServerApp.token="" \
+  --ServerApp.password="" \
+  --ServerApp.allow_origin="*" \
+  --ServerApp.allow_credentials=True \
+  --ServerApp.terminals_enabled=True
 '
   ```
 **Container Disk:** นี่คือพื้นที่ชั่วคราวสำหรับระบบและไลบรารี แนะนำ 50 GB หรือมากกว่า  <br>
