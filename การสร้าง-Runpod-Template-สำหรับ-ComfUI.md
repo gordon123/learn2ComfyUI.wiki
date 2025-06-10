@@ -49,7 +49,7 @@ runpod/pytorch:2.3.0-py3.11-cuda12.1-devel-ubuntu22.04  <br>
 **Visibility:** เลือก Private (ใช่ส่วนตัว)  <br>
  
 **Container Image:** ใส่ชื่อ Image ที่เราเลือกไว้ใน Step 1: เช่น   <br>
-runpod/pytorch:2.3.0-py3.11-cuda12.1-devel-ubuntu22.04  <br>
+runpod/pytorch:2.2.1-py3.10-cuda12.1.1-devel-ubuntu22.04  <br>
 
 **Registry Credentials: **ปล่อยว่างไว้ (เลือก No Credentials) เพราะเราใช้ Image สาธารณะของ RunPod  <br>
 
@@ -61,7 +61,7 @@ bash -c '
 set -e
 
 # เข้าไปที่ /workspace ซึ่งเป็นพื้นที่จัดเก็บข้อมูลถาวร
-cd /workspace 
+cd /workspace
 
 # --- ติดตั้ง ComfyUI ---
 # ตรวจสอบว่าโฟลเดอร์ ComfyUI ยังไม่มีอยู่ ถ้าไม่มีให้ทำการ clone
@@ -83,13 +83,24 @@ else
   (cd custom_nodes/ComfyUI-Manager && git pull)
 fi
 
-# --- ติดตั้ง Dependencies ---
-echo "Installing/updating Python dependencies..."
-pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+# กลับมาที่ /workspace
+cd /workspace
 
-# --- เริ่มการทำงาน ComfyUI ---
-echo "Launching ComfyUI on port 8188..."
-python main.py --listen --port 8188
+# --- ติดตั้ง Dependencies ---
+echo "Installing/updating Python dependencies for ComfyUI..."
+pip install -r /workspace/ComfyUI/requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+
+echo "Installing JupyterLab..."
+pip install jupyterlab
+
+# --- เริ่มการทำงาน ---
+echo "Launching ComfyUI in the background on port 8188..."
+# สั่งให้ ComfyUI ทำงานในพื้นหลังโดยใช้ &
+(cd /workspace/ComfyUI && python main.py --listen --port 8188) &
+
+echo "Launching JupyterLab in the foreground on port 8888..."
+# Install Jupyter
+jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token="" --NotebookApp.password=""
 '
   ```
 **Container Disk:** นี่คือพื้นที่ชั่วคราวสำหรับระบบและไลบรารี แนะนำ 50 GB หรือมากกว่า  <br>
@@ -104,14 +115,18 @@ HTTP ports: กด + Add port แล้วใส่   <br>
 พอทอื่นๆ  <br>
 7860 F5-TTS webUI  <br>
 5678 สำหรับ n8n  <br>
+8080: FileBrowser interface <br>
+8048: Zasper file access <br>
 
 TCP ports (แนะนำ): สำหรับ Dev SSH + vsCode  <br>
 กด + Add port แล้วใส่ 22 เพื่อให้คุณสามารถเชื่อมต่อผ่าน SSH   <br>
 
 เมื่อกรอกครบแล้ว กด Save Template  <br>
 
+![image](https://github.com/user-attachments/assets/8baa66be-06f6-4073-9385-a681bb567793)
+
 ### Reference 
 https://github.com/runpod/containers?ref=blog.runpod.io  <br>
 https://hub.docker.com/r/runpod/pytorch/tags  <br>
-https://discord.com/channels/912829806415085598/1194695853026328626  <br>
+https://discord.com/channels/912829806415085598/1039196180103569569 <br>
 https://blog.runpod.io/diy-deep-learning-docker-container/   <br>
