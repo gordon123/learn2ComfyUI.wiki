@@ -15,8 +15,6 @@
 
 ตัวอย่างการ เลือก Runpod server เพื่อ Install ComfyUI https://youtu.be/d9LAdOzJ_2o  <br>
 
-ไปเลือก  docker file image จาก  <br>
-
 
 ## เวอร์ชันที่แนะนำ 👍 (อาจจะมีการเปลี่ยนแปลงในอนาคต แนะนำถาม https://github.com/copilot)
 เวอชั่น รองรับ ComfyUI และ Custom node ส่วนใหญ่ Python: 3.10 - 3.12  <br>
