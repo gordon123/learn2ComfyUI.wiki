@@ -114,3 +114,4 @@ TCP ports (แนะนำ): สำหรับ Dev SSH + vsCode  <br>
 https://github.com/runpod/containers?ref=blog.runpod.io  <br>
 https://hub.docker.com/r/runpod/pytorch/tags  <br>
 https://discord.com/channels/912829806415085598/1194695853026328626  <br>
+https://blog.runpod.io/diy-deep-learning-docker-container/   <br>
