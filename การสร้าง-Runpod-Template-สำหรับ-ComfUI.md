@@ -51,9 +51,9 @@ runpod/pytorch:2.3.0-py3.11-cuda12.1-devel-ubuntu22.04  <br>
 **Container Image:** ใส่ชื่อ Image ที่เราเลือกไว้ใน Step 1: เช่น   <br>
 runpod/pytorch:2.2.1-py3.10-cuda12.1.1-devel-ubuntu22.04  <br>
 
-**Registry Credentials: **ปล่อยว่างไว้ (เลือก No Credentials) เพราะเราใช้ Image สาธารณะของ RunPod  <br>
+**Registry Credentials:** ปล่อยว่างไว้ (เลือก No Credentials) เพราะเราใช้ Image สาธารณะของ RunPod  <br>
 
-**Container Start Command:** ตัวอย่าง Script บอก ChatGPT หรือ Gemini ว่าเราต้องการสร้าง สำหรับ เวอชั่นอะไร  <br>
+**Container Start Command:** ตัวอย่าง Script บอก ChatGPT, Gemini, Git copilot ว่าเราต้องการสร้าง สำหรับ เวอชั่นอะไร ได้ตัวอย่างประมาณนี้ <br>
 
   ```
 bash -c '
@@ -99,7 +99,7 @@ echo "Launching ComfyUI in the background on port 8188..."
 (cd /workspace/ComfyUI && python main.py --listen --port 8188) &
 
 echo "Launching JupyterLab in the foreground on port 8888..."
-# Install Jupyter
+# สั่งให้ JupyterLab ทำงานในเบื้องหน้า (คำสั่งสุดท้าย) เพื่อให้ container ทำงานต่อไป
 jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token="" --NotebookApp.password=""
 '
   ```
