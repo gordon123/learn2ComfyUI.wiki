@@ -52,7 +52,7 @@ runpod/pytorch:2.2.1-py3.10-cuda12.1.1-devel-ubuntu22.04  <br>
 **Registry Credentials:** ปล่อยว่างไว้ (เลือก No Credentials) เพราะเราใช้ Image สาธารณะของ RunPod  <br>
 
 **Container Start Command:** ตัวอย่าง Script บอก ChatGPT, Gemini, Git copilot ว่าเราต้องการสร้าง สำหรับ เวอชั่นอะไร ได้ตัวอย่างประมาณนี้
-จะติดตั้ง Jupyter ใน Globql env, Comfyui ใน virtual venv <br>
+จะติดตั้ง Jupyter ใน Global env, Comfyui ใน virtual env <br>
 
   ```
 bash -c '
