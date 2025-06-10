@@ -124,6 +124,15 @@ TCP ports (แนะนำ): สำหรับ Dev SSH + vsCode  <br>
 เมื่อกรอกครบแล้ว กด Save Template  <br>
 
 ![image](https://github.com/user-attachments/assets/8baa66be-06f6-4073-9385-a681bb567793)
+### ทดลอง Run Template <br>
+
+Check Container Log <br>
+รอจน <br>
+To see the GUI go to: http://0.0.0.0:8188 <br>
+To see the GUI go to: http://[::]:8188 <br>
+ถ้าเจอปัญหาได ๆ ก๊อปปี้ error ให้ ChatGPT! <br>
+
+ผมไม่รับแก้ปัญหาเด้อ 55555
 
 ### Reference 
 https://github.com/runpod/containers?ref=blog.runpod.io  <br>
