@@ -238,6 +238,6 @@ Nunchqku ได้ปล่อยโมเดลยอดนิยมอย่�
 -   **Nunchaku GitHub Repository**:
     [https://github.com/mit-han-lab/nunchaku](https://github.com/mit-han-lab/nunchaku)
 -   **งานวิจัย SVDQuant**:
-    [https://arxiv.org/abs/2405.15093](https://arxiv.org/abs/2405.15093)
+    [https://arxiv.org/pdf/2411.05007](https://arxiv.org/pdf/2411.05007)
 -   **โมเดล Nunchqku บน Hugging Face**:
     [https://huggingface.co/collections/mit-han-lab/nunchaku-6837e7498f680552f7bbb5ad](https://huggingface.co/collections/mit-han-lab/nunchaku-6837e7498f680552f7bbb5ad)
