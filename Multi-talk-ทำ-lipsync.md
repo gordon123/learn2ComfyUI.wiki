@@ -190,3 +190,54 @@ CausVID ไม่ใช่โมเดลสร้างวิดีโอหล
     [https://arxiv.org/abs/2412.07772](https://arxiv.org/abs/2412.07772)
 -   **ข่าวจาก MIT News**:
     [https://news.mit.edu/2025/causevid-hybrid-ai-model-crafts-smooth-high-quality-videos-in-seconds-0506](https://news.mit.edu/2025/causevid-hybrid-ai-model-crafts-smooth-high-quality-videos-in-seconds-0506)
+
+
+---
+# ทำความเข้าใจ INT4 และ Nunchqku SVDQ ใน ComfyUI
+
+เอกสารนี้อธิบายเทคโนโลยีล่าสุดสองอย่างที่ช่วยเร่งความเร็วและลดการใช้ VRAM ในการรันโมเดล AI: **Quantization (INT8/INT4)** และ **Nunchqku SVDQ**
+
+## 1. INT8 / INT4 คืออะไร?
+
+**INT8** และ **INT4** คือรูปแบบการเก็บข้อมูลตัวเลขที่ใช้พื้นที่น้อยลงมาก หรือที่เรียกว่า **"Quantization"** (การลดความแม่นยำของข้อมูล)
+
+-   **ปกติ (FP16/FP32)**: โมเดล AI เก็บข้อมูลน้ำหนัก (weights) เป็นตัวเลขทศนิยมความละเอียดสูง ซึ่งใช้ VRAM เยอะและคำนวณช้า
+-   **Quantization (INT8/INT4)**: คือการ "บีบอัด" ตัวเลขทศนิยมให้กลายเป็น **เลขจำนวนเต็ม** ที่ใช้บิตน้อยลง
+    -   **INT8 (8-bit Integer)**: ใช้พื้นที่น้อยกว่า 2-4 เท่า
+    -   **INT4 (4-bit Integer)**: ใช้พื้นที่น้อยกว่า 4-8 เท่า!
+
+### ประโยชน์ของ Quantization
+
+-   **💾 ลดการใช้ VRAM อย่างมหาศาล**: ทำให้การ์ดจอที่มี VRAM น้อยสามารถรันโมเดลใหญ่ๆ ได้
+-   **🚀 เพิ่มความเร็วในการคำนวณ**: Tensor Cores ในการ์ดจอ NVIDIA รุ่นใหม่ๆ คำนวณเลขจำนวนเต็ม (Integer) ได้เร็วกว่าเลขทศนิยมมาก
+-   **ลดความร้อนและประหยัดพลังงาน**: การคำนวณที่ง่ายขึ้นใช้พลังงานน้อยลง
+
+> **สรุปง่ายๆ**: INT8/INT4 คือเทคนิคการบีบอัดโมเดล AI ให้เล็กลงและทำงานเร็วขึ้น โดยยอมลดความแม่นยำของตัวเลขลงเล็กน้อย
+
+## 2. โมเดล SVDQ ของ Nunchqku คืออะไร?
+
+**SVDQ** ของ **Nunchqku** ไม่ใช่ชื่อโมเดล แต่เป็น **ชื่อของเทคนิค Quantization แบบ INT4 ที่ล้ำหน้ามาก** ซึ่งถูกนำมาใช้กับโมเดลต่างๆ
+
+-   **Nunchqku**: คือชื่อของ Inference Engine ที่พัฒนาโดย **MIT HAN Lab** ซึ่งเชี่ยวชาญด้านการรันโมเดล 4-bit (INT4)
+-   **SVDA (Singular Value Decomposition Attention)**: หรือในชื่อทางการค้าคือ **SVDQuant** เป็นเทคนิค Quantization แบบ INT4 ที่จัดการกับค่าตัวเลขที่ผิดปกติ (Outliers) ได้ดีมาก ทำให้แม้จะบีบอัดโมเดลลงเหลือแค่ INT4 แล้ว **คุณภาพของผลลัพธ์ยังคงดีมาก**
+
+### การนำมาใช้ใน ComfyUI
+
+Nunchqku ได้ปล่อยโมเดลยอดนิยมอย่าง **FLUX.1** และ **Stable Video Diffusion (SVD)** ที่ผ่านการทำ Quantization ด้วยเทคนิค SVDQuant (INT4) ออกมา
+
+เมื่อนำโมเดลเหล่านี้มาใช้ใน ComfyUI คุณจะได้ประโยชน์คือ:
+
+-   รันโมเดล FLUX หรือ SVD ได้ด้วย **VRAM ที่น้อยลงมาก** (เช่น จาก 24GB อาจเหลือแค่ 8-10GB)
+-   สร้างภาพหรือวิดีโอได้ **เร็วขึ้นหลายเท่า**
+-   **ต้องใช้ Custom Nodes พิเศษ** ของ Nunchqku เพื่อโหลดและรันโมเดล INT4 เหล่านี้
+
+---
+
+## 🔗 แหล่งอ้างอิง (References)
+
+-   **Nunchaku GitHub Repository**:
+    [https://github.com/mit-han-lab/nunchaku](https://github.com/mit-han-lab/nunchaku)
+-   **งานวิจัย SVDQuant**:
+    [https://arxiv.org/abs/2405.15093](https://arxiv.org/abs/2405.15093)
+-   **โมเดล Nunchqku บน Hugging Face**:
+    [https://huggingface.co/collections/mit-han-lab/nunchaku-6837e7498f680552f7bbb5ad](https://huggingface.co/collections/mit-han-lab/nunchaku-6837e7498f680552f7bbb5ad)
