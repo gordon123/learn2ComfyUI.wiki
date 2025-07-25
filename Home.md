@@ -4,7 +4,7 @@
 
 เลือกอ่าน จากหัวข้อด้าน ขวามือ
 
-เขียนขึ้นด้วยการใช้ Deep Thinking ChatGPT 4.5 / Gemini Pro 2.5
+เขียนขึ้นด้วยการใช้ Deep Thinking ChatGPT 4.5, o3 / Gemini Pro 2.5
 เรียบเรียงโดย iiMate24
 
 หากข้อมูลผิดพลาดประการได แปะไว้เด้อ ที่ Issue แจ้งความ
