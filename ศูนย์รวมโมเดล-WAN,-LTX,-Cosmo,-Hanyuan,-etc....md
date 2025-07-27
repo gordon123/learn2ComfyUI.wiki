@@ -15,6 +15,7 @@ apt update && apt install -y ffmpeg
 clip_vision / clip_vision_h.safetensors \
 vae / wan_2.1_vae.safetensors \
 text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors 
+[Clip Vision / open-clip-xlm-roberta-large-vit-huge-14_visual_fp32.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/open-clip-xlm-roberta-large-vit-huge-14_visual_fp32.safetensors)
 
 ### Custom Nodes ที่ควรลงเสริมช่วยเรื่องการเจน Video เซิสจาก Custom Manager \
 [ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) \
@@ -47,3 +48,4 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors
 8 step LoRa [vrgamedevgirl84/Wan14BT2VFusioniX](https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/tree/main/FusionX_LoRa) \
 [Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors) \
 Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors
+[Lightxv2 lora](https://huggingface.co/Kijai/WanVideo_comfy/tree/main/Lightx2v)
