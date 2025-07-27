@@ -21,6 +21,7 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors
 [ComfyUI_LayerStyle](https://github.com/chflame163/ComfyUI_LayerStyle) \
 [ComfyUI-Easy-Use](https://github.com/yolain/ComfyUI-Easy-Use) \
 [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) \
+[ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper)
 
 ### Text to video model
 [Comfy-Org/Wan2.1 t2v 14B (fp8_e4m3fn)](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/tree/main/split_files/diffusion_models) โหลดได้จาก Model Manager \
@@ -44,4 +45,5 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors
 
 [alibaba-pai/Wan2.1-Fun-Reward-LoRAs](https://huggingface.co/alibaba-pai/Wan2.1-Fun-Reward-LoRAs) \
 8 step LoRa [vrgamedevgirl84/Wan14BT2VFusioniX](https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/tree/main/FusionX_LoRa) \
-[Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors)
+[Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors) \
+Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors
