@@ -14,7 +14,7 @@ apt update && apt install -y ffmpeg
  
 clip_vision / clip_vision_h.safetensors \
 vae / wan_2.1_vae.safetensors \
-text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors 
+text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors \
 [Clip Vision / open-clip-xlm-roberta-large-vit-huge-14_visual_fp32.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/open-clip-xlm-roberta-large-vit-huge-14_visual_fp32.safetensors)
 
 ### Custom Nodes ที่ควรลงเสริมช่วยเรื่องการเจน Video เซิสจาก Custom Manager \
@@ -47,5 +47,87 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors
 [alibaba-pai/Wan2.1-Fun-Reward-LoRAs](https://huggingface.co/alibaba-pai/Wan2.1-Fun-Reward-LoRAs) \
 8 step LoRa [vrgamedevgirl84/Wan14BT2VFusioniX](https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/tree/main/FusionX_LoRa) \
 [Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors) \
-Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors
+Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors \
 [Lightxv2 lora](https://huggingface.co/Kijai/WanVideo_comfy/tree/main/Lightx2v)
+
+---
+### Install อื่นๆ
+### Ollama
+```
+source /workspace/venv/bin/activate
+apt update && apt install curl -y
+curl -fsSL https://ollama.com/install.sh | bash
+```
+Download model ตัวอ่าน Image to text เลือกจาก 
+ถ้าอยากให้ AI “ดูภาพแล้วแต่ง prompt เท่ ๆ” ใช้เลย:
+✅ Qwen2.5-VL (7B): สมองดี มีความเข้าใจภาพแบบรู้ลึก \
+✅ LLaVA-llama3 (7B/13B): ภาษาเทพ ภาพชัดเจน \
+✅ MiniCPM-V: รวดเร็ว เบา ใช้กับ GPU กลาง ๆ ได้สบาย \
+
+downloa model qwen2.5vl:7b
+```
+ollama pull qwen2.5vl:7b
+```
+
+เริ่ม เปิด Ollama server
+```
+ollama serve
+```
+
+ตรวจสอบ ollama port เริ่มใช้งาน
+```
+apt update && apt install -y lsof
+lsof -i :11434
+```
+เวลาใช้ เรียก จาก http://localhost:11434 อย่าลืมตั้ง port runpod ถ้าลืมไปที่ eddit port ! backup รูปไว้ก่อน ถ้าไม่มี volume disk มันจะ reset ทุกอย่าง
+
+install 
+comfyui-ollama จาก custom manager
+
+---
+### Install Sageattention
+
+✅ สรุประบบ ตัวอย่างจาก pod template runpod/pytorch:2.8.0-py3.11-cuda12.8.1 สำหรับการ์ด RTX30xx-40xx ถ้า 50xx ลงคนละเวอชั่น!!
+
+สิ่งที่มี | รายละเอียด | สถานะ
+-- | -- | --
+GPU | NVIDIA GeForce RTX 4080 x2 | ✅ โหดสุดใน consumer class!
+CUDA | 12.8 | ✅ ตรงกับ SageAttention ที่รองรับ
+NVIDIA Driver | 570.144 | ✅ ล่าสุดเลย
+Python | 3.11.11 (ใน venv) | ✅ แนะนำสำหรับ Triton + Sage
+PyTorch | 2.7.1+cu126 | ✅ เหมาะกับ CUDA 12.8
+Triton | ยังไม่ได้ติดตั้ง | ❗ ติดตั้ง triton==3.2.0 แนะนำ
+SageAttention | ยังไม่ได้ติดตั้ง | ❗ ใช้ pip install git+...
+torch.cuda.is_available() | ใช้งานได้แน่นอน | ✅ เห็น GPU ทั้ง 2 ตัว
+
+```
+# activate venv
+source /workspace/venv/bin/activate
+
+# install build tools (ถ้ายัง)
+apt update && apt install -y ninja-build git
+
+# install Triton
+pip install triton==3.2.0
+
+# install SageAttention
+pip install git+https://github.com/thu-ml/SageAttention.git
+
+# test
+python -c "from sage_attn import sage_attention; print('✅ Sage Ready!')"
+```
+
+ทดสอบ ลงผ่านไหม
+```
+python -c "import sageattention; print(dir(sageattention))"
+```
+
+| Component         | Recommended Version     | Check Command                                           |
+|-------------------|--------------------------|----------------------------------------------------------|
+| Python            | `3.11.x` or `3.12.x`     | `python --version` or `which python`                    |
+| PyTorch           | `>=2.3` (e.g. `2.7.1+cu126`) | `python -c "import torch; print(torch.__version__)"`     |
+| CUDA Toolkit      | `>=12.6` (e.g. `12.8`)   | `nvcc --version`                                        |
+| GPU Availability  | `True` (must be CUDA capable) | `python -c "import torch; print(torch.cuda.is_available())"` |
+| Triton            | `3.2.0` (NOT 3.3.1+)     | `pip show triton`                                       |
+| SageAttention     | `2.x` or `2.2.0`         | `pip show sageattention` or `pip list | grep sage`       |
+| Build Tools       | `ninja-build`, `git`     | `which ninja`, `git --version`                          |
