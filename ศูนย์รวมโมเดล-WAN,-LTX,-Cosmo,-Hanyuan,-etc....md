@@ -28,6 +28,10 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors
 [Comfy-Org/Wan2.1 t2v 14B (fp8_scaled)](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/tree/main/split_files/diffusion_models) โหลดได้จาก Model Manager \
 [Comfy-Org/Wan2.1 t2v 1.3B (bf16)](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/tree/main/split_files/diffusion_models) โหลดได้จาก Model Manager \
 
+[Wan-AI/Wan2.1-VACE-14B](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B)  \
+[vrgamedevgirl84/Wan14BT2VFusioniX](https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX)  \
+8 Steps [QuantStack/Wan2.1_T2V_14B_FusionX_VACE](https://huggingface.co/QuantStack/Wan2.1_T2V_14B_FusionX_VACE) \
+8 Steps [QuantStack/Wan2.1_T2V_14B_FusionX_VACE-GGUF](https://huggingface.co/QuantStack/Wan2.1_T2V_14B_FusionX_VACE-GGUF)
 
 
 ### Image to Video model
@@ -38,4 +42,6 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors
 
 ### Lora
 
-[alibaba-pai/Wan2.1-Fun-Reward-LoRAs](https://huggingface.co/alibaba-pai/Wan2.1-Fun-Reward-LoRAs)
+[alibaba-pai/Wan2.1-Fun-Reward-LoRAs](https://huggingface.co/alibaba-pai/Wan2.1-Fun-Reward-LoRAs) \
+8 step LoRa [vrgamedevgirl84/Wan14BT2VFusioniX](https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/tree/main/FusionX_LoRa) \
+[Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors)
