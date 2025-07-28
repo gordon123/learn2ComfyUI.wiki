@@ -48,7 +48,9 @@ text_encoders / umt5_xxl_fp8_e4m3fn_scaled.safetensors \
 8 step LoRa [vrgamedevgirl84/Wan14BT2VFusioniX](https://huggingface.co/vrgamedevgirl84/Wan14BT2VFusioniX/tree/main/FusionX_LoRa) \
 [Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors](https://huggingface.co/Kijai/WanVideo_comfy/blob/main/Wan21_CausVid_14B_T2V_lora_rank32_v2.safetensors) \
 Wan21_CausVid_bidirect2_T2V_1_3B_lora_rank32.safetensors \
-[Lightxv2 lora](https://huggingface.co/Kijai/WanVideo_comfy/tree/main/Lightx2v)
+[Lightxv2 lora](https://huggingface.co/Kijai/WanVideo_comfy/tree/main/Lightx2v) \
+[Self-Forcing](https://civitai.com/models/1585622?modelVersionId=2014449)  \
+[Accvid Lora ](https://civitai.com/models/1585622?modelVersionId=1845678)  \
 
 ---
 ### Install อื่นๆ
