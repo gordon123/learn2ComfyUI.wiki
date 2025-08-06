@@ -141,3 +141,12 @@ python -c "import sageattention; print(dir(sageattention))"
 | Triton            | `3.2.0` (NOT 3.3.1+)     | `pip show triton`                                       |
 | SageAttention     | `2.x` or `2.2.0`         | `pip show sageattention` or `pip list | grep sage`       |
 | Build Tools       | `ninja-build`, `git`     | `which ninja`, `git --version`                          |
+
+
+---
+### สำหรับ window comfyui portable
+ลองทำตาม clip youtube นี้ <br>
+
+https://youtu.be/-S39owjSsMo?si=fhII4Ka4L3l9YE9W
+
+DL script https://drive.google.com/drive/folders/1o-PZB9hDg5HW9l-dBXS-O1XPMhgf3DzV
