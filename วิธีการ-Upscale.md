@@ -12,6 +12,11 @@ https://tinyurl.com/upscale-tuts
 
 Note จากที่เรียน คร่าวๆ
 
+**บทเรียนที่ 1** 
+1. จาก ภาพ 1MP เอาไปขยายใน photoshop 4x
+2. Crop เฉพาะ ส่วนเสื้อผ้า
+3. Ctrl+j, Convert to smart obj, double click, export to web (1536px)
+4. Comfyui Workflow 1 (resize 1/2 ของ export tile 1536 x 1536 แบบตัวอย่าง)
 ....
 ### ความหมาย ชื่อ มาจาก Dataset
 
