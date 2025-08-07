@@ -27,7 +27,9 @@ Note จากที่เรียน คร่าวๆ
 
 ### กลุ่ม Upscale ภาพเหมือน
 <img width="400"  alt="4xNomos8kHAT-L_otf" src="https://github.com/user-attachments/assets/e5de3b5f-eea1-4c8d-9fc7-1ad1a6f142b0" /> <br>
-[4x-Nomos8kHAT-L-otf](https://openmodeldb.info/models/4x-Nomos8kHAT-L-otf)
+[4x-Nomos8kHAT-L-otf](https://openmodeldb.info/models/4x-Nomos8kHAT-L-otf)  <br>
+[4xNomos8k_atd_jpg](https://openmodeldb.info/models/4x-Nomos8k-atd-jpg)ภาพถ่าย แต่ยังมี noise <br>
+[ClearRealityV1](https://openmodeldb.info/models/4x-ClearRealityV1) upscale ขน ผม  <br>
 
 โมเดลถูกเทรนจาก [FFHQ dataset](https://datasets.activeloop.ai/docs/ml/datasets/ffhq-dataset/) <br>
 
