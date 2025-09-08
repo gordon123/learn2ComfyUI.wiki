@@ -54,6 +54,11 @@ wget -O /workspace/ComfyUI/models/loras/lightx2v_I2V_14B_480p_cfg_step_distill_r
 "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank128_bf16.safetensors"
 ```
 
+```
+wget -O /workspace/ComfyUI/models/diffusion_models/MelBandRoformer_fp16.safetensors \
+https://huggingface.co/Kijai/MelBandRoFormer_comfy/resolve/main/MelBandRoformer_fp16.safetensors
+```
+
 ### install onx
 
 
