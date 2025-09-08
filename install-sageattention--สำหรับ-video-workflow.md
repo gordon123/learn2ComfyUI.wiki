@@ -37,6 +37,10 @@ wget -O /workspace/ComfyUI/models/diffusion_models/Wan2.1/Wan2_1-I2V-14B-480p_fp
 
 
 ### Download Infinitetalk SINGLE model
+
+https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf/resolve/main/wan2.1-i2v-14b-480p-Q3_K_M.gguf
+
+https://huggingface.co/mradermacher/infinitetalk-fine-tuned-GGUF/resolve/main/infinitetalk-fine-tuned.Q3_K_S.gguf
 ```
 wget -O /workspace/ComfyUI/models/diffusion_models/Wan2_1-InfiniTetalk-Single_fp16.safetensors \
 "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/InfiniteTalk/Wan2_1-InfiniTetalk-Single_fp16.safetensors"
