@@ -29,6 +29,9 @@ clip_vision_h model for Wan2.1
 umt5_xxl_fp16 text encoder for Wan2.1
 ```
 
+for GGUF
+```wget https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/umt5-xxl-enc-fp8_e4m3fn.safetensors```
+
 ### download https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/tree/main
 ```
 wget -O /workspace/ComfyUI/models/diffusion_models/Wan2.1/Wan2_1-I2V-14B-480p_fp8_e5m2_scaled_KJ.safetensors \
