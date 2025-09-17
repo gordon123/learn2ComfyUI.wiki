@@ -1,6 +1,6 @@
 ##
-By Alchemist Talk #11 Advanced AI Upscale <b>
-วิดีโอจาก Live  https://www.youtube.com/playlist?list=PLSPWSpkmItyJUvWr-PMZd-XROahoVW9EK  <b>
+By Alchemist Talk #11 Advanced AI Upscale <br>
+วิดีโอจาก Live  https://www.youtube.com/playlist?list=PLSPWSpkmItyJUvWr-PMZd-XROahoVW9EK  <br>
 ผู้สอน K. Ben https://www.facebook.com/snapmingle
  
 Download WF, และบทเรียน
