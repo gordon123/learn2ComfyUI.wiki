@@ -3,7 +3,7 @@ By Alchemist Talk #11 Advanced AI Upscale
 
 ผู้สอน K. Ben https://www.facebook.com/snapmingle
 
-วิดีโอจาก Live https://youtube.com/playlist?list=PLSPWSpkmItyJUvWr-PMZd-XROahoVW9EK&si=ryAVy0WjQbs8lGU-
+วิดีโอจาก Live https://www.youtube.com/playlist?list=PLSPWSpkmItyJUvWr-PMZd-XROahoVW9EK
 
 Download WF, และบทเรียน
 https://tinyurl.com/upscale-tuts
