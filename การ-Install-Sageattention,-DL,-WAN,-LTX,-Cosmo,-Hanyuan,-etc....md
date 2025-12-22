@@ -124,7 +124,8 @@ pip install triton==3.2.0
 pip install git+https://github.com/thu-ml/SageAttention.git
 
 # test
-python -c "from sage_attn import sage_attention; print('✅ Sage Ready!')"
+```
+python -c "import sageattention; import importlib.metadata as m; print(m.version('sageattention'))"
 ```
 
 ทดสอบ ลงผ่านไหม
