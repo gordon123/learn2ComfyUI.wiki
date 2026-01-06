@@ -121,7 +121,8 @@ apt update && apt install -y ninja-build git
 pip install triton==3.3.0
 
 # install SageAttention
-pip install git+https://github.com/thu-ml/SageAttention.git
+# pip install git+https://github.com/thu-ml/SageAttention.git
+pip install --no-build-isolation git+https://github.com/thu-ml/SageAttention.git
 
 # test
 python -c "import sageattention; import importlib.metadata as m; print(m.version('sageattention'))"
