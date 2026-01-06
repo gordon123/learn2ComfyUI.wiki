@@ -106,7 +106,7 @@ CUDA | 12.8 | ✅ ตรงกับ SageAttention ที่รองรับ
 NVIDIA Driver | 570.144 | ✅ ล่าสุดเลย
 Python | 3.11.11 (ใน venv) | ✅ แนะนำสำหรับ Triton + Sage
 PyTorch | 2.7.1+cu126 | ✅ เหมาะกับ CUDA 12.8
-Triton | ยังไม่ได้ติดตั้ง | ❗ ติดตั้ง triton==3.2.0 แนะนำ
+Triton | ยังไม่ได้ติดตั้ง | ❗ ติดตั้ง triton==3.3.0 แนะนำ
 SageAttention | ยังไม่ได้ติดตั้ง | ❗ ใช้ pip install git+...
 torch.cuda.is_available() | ใช้งานได้แน่นอน | ✅ เห็น GPU ทั้ง 2 ตัว
 
@@ -118,7 +118,7 @@ source /workspace/venv/bin/activate
 apt update && apt install -y ninja-build git
 
 # install Triton
-pip install triton==3.2.0
+pip install triton==3.3.0
 
 # install SageAttention
 pip install git+https://github.com/thu-ml/SageAttention.git
