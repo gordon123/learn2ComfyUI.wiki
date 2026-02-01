@@ -145,4 +145,4 @@ To see the GUI go to: http://[::]:8188 <br>
 https://github.com/runpod/containers?ref=blog.runpod.io  <br>
 https://hub.docker.com/r/runpod/pytorch/tags  <br>
 https://discord.com/channels/912829806415085598/1039196180103569569 <br>
-https://blog.runpod.io/diy-deep-learning-docker-container/   <br>
+https://runpod.ghost.io/diy-deep-learning-docker-container/   <br>
